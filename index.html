@@ -1,48 +1,120 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مشغل المحاضرات · Lecture Player — Hamza Sayha</title>
-<meta name="description" content="تطبيق ويندوز لعرض محاضرات Linktivity بصيغة LREC. استعرض المحادثة والشرائح وصدّر التسجيل إلى MP4 أو WAV.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture Player — Open .lrec recordings on Windows</title>
+<meta name="description" content="Play Linktivity lectures offline on Windows. Navigate slides and recorded chat, adjust speed or export MP4 and WAV files.">
+<link rel="icon" href="LecturePlayer.ico">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#061925;color:#f2f9fc;font:16px/1.7 "Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}a,button{color:inherit;text-decoration:none;cursor:pointer}a:hover,button:hover{filter:brightness(1.17);text-decoration:underline}button{background:none;border:none;font:inherit}main,header,footer{max-width:1220px;margin:auto;padding:0 5%}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header{height:94px}.mark{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.3px}.logo{width:37px;height:37px;border:2px solid #e0be71;border-radius:50%;background:#086289;display:grid;place-items:center}.logo:before{content:"";border-block:8px solid transparent;border-left:13px solid white;margin-left:3px}nav{display:flex;align-items:center;gap:24px;color:#c0d8e6;font-size:15px}nav button{padding:3px 14px;border:1px solid #365566;border-radius:8px}.hero{display:grid;grid-template-columns: .89fr 1.21fr;align-items:center;gap:5%;padding:76px 0 90px}.tag{color:#8edcf6;font-weight:600;letter-spacing:1.6px;font-size:13px;display:inline-block}h1{font-size:clamp(39px,4.6vw,65px);margin:14px 0 20px;line-height:1.25;letter-spacing:-1px}p{color:#b9d1de;margin:0;font-size:17px}.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin:29px 0 10px;padding:13px 25px;background:#edce82;border-radius:10px;font-weight:bold;color:#102637}small{display:block;color:#a6c3d2;font-size:13px}.stage{background:#0b283c;padding:15px;border:1px solid #326078;border-radius:16px;box-shadow:0 28px 80px #001017,0 0 105px #0e91bc2b;font-size:12px;direction:ltr}.mini{display:flex;align-items:center;gap:7px;margin-bottom:14px;color:#a5c6d6}.mini i{background:#467085;width:7px;height:7px;border-radius:50%}.mini b{margin-left:auto;color:#ecce84}.screen{display:grid;grid-template-columns:2.4fr 1fr;gap:10px}.slide{border-radius:7px;padding:7% 7% 4%;background:#f8faf8;color:#063a52;position:relative;overflow:hidden}.slide strong{display:block;font:700 clamp(18px,2.1vw,30px)/1.2 Georgia;margin:7% 0 4%}.slide svg{display:block;width:100%}.slide span{color:#116686;font-size:10px;font-weight:bold;letter-spacing:1.5px}.side{display:flex;flex-direction:column;gap:8px}.side button{padding:6px;border-radius:6px;color:#dbf0fb;display:flex;align-items:center;gap:8px;flex:1;background:#15394b;border:1px solid transparent}.side button.on{border-color:#e4c474;background:#15516a}.side em{background:#eef6fa;color:#0c5572;font:600 16px Georgia;flex:1;border-radius:3px;padding:8% 0}.progress{height:4px;background:#315265;border-radius:9px;margin:19px 0 11px}.progress div{background:#51c6e5;width:34%;height:100%;transition:width .25s}.stage .row{color:#b3d5e5;font:12px Consolas,monospace}.stage .row b{color:#f2cf7d}.caption{font-size:12px;text-align:center;margin-top:12px;color:#91acbc}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;border-block:1px solid #244150;padding:32px 0 42px}.features p{font-size:15px}.features span{font:600 13px Consolas;color:#e5c779}h2{font-size:20px;margin:6px 0}.guide{margin:42px 0;max-width:840px}.guide p{font-size:15px}.guide a,footer a{color:#78cee7}footer{padding-bottom:32px;font-size:13px;color:#b1c9d5;flex-wrap:wrap}
-@media(max-width:850px){.hero{grid-template-columns:1fr;gap:45px;padding:40px 0}.features{grid-template-columns:1fr;gap:24px}.stage{max-width:580px;margin:auto}.slide strong{font-size:clamp(16px,5vw,25px)}header{height:75px}nav{gap:10px}.mark{font-size:14px;gap:8px}.side button{font-size:10px;padding:4px;gap:4px}.stage{padding:11px}.slide span{font-size:8px}.side em{font-size:13px}.logo{width:31px;height:31px}.cta{width:100%}}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#edce82;--cyan:#7cdeeb;--line:#224556;--muted:#aac3cf}
+body{margin:0;color:#f1f8fb;background:radial-gradient(ellipse at 82% 28%,#0d4052,transparent 46%),#061925;font:16px/1.6 "Segoe UI",sans-serif;min-height:100vh}
+main,header,footer{width:min(1160px,90%);margin:auto}
+header,footer,nav,.brand,.bar,.timeline{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{height:92px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font-size:19px;font-weight:650;letter-spacing:-.4px}
+.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#086789;border:2px solid var(--gold)}
+.logo:after{content:"";border:7px solid transparent;border-left:11px solid white;margin-left:10px}
+a{color:inherit;text-underline-offset:4px}nav a,.actions a{text-decoration:none}
+a:hover{color:var(--cyan)}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+nav,footer,.caption,.bar,.timeline{font-size:14px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:6%;align-items:center;padding:clamp(54px,7vw,104px) 0}
+.eyebrow,.num{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(46px,5.3vw,76px);line-height:1.04;letter-spacing:-.055em;margin:19px 0}
+h1 span{color:var(--gold)}
+p{color:var(--muted);margin:0}
+.lead{font-size:19px;max-width:460px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 16px}
+.actions a{flex:auto;border:1px solid #477282;border-radius:10px;padding:13px 15px;font-weight:650;text-align:center;transition:transform .15s}
+.actions a:hover{transform:translateY(-2px);border-color:var(--gold)}
+.actions .primary{color:#10242e;background:var(--gold);border-color:var(--gold)}
+small{display:block;font-weight:400;font-size:12px;opacity:.88}
+figure{margin:0;min-width:0}
+.frame{background:#0b2333;border-radius:19px;border:1px solid #386072;padding:0 16px;box-shadow:0 28px 65px #0005}
+.bar,.timeline{padding:14px 2px;font-variant-numeric:tabular-nums}.bar b{color:#ebf6f9}
+.deck{display:grid;grid-template-columns:19% 1fr;gap:14px}
+.scenes{display:grid;gap:9px}
+button{color:var(--muted);background:#102e41;border:1px solid #285063;border-radius:7px;cursor:pointer;font:12px "Segoe UI",sans-serif}
+button b{display:block;font-size:18px}button:hover{border-color:var(--cyan)}
+button[aria-pressed=true]{color:var(--gold);background:#29393c;border-color:var(--gold)}
+.slide{border-radius:8px;background:#eff6f5;color:#10384b;padding:6% 8% 3%}
+.slide small{color:#086885;letter-spacing:1.4px;font-weight:700;font-size:10px}
+h2{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.035em;margin:2px 0}
+svg{display:block;width:100%;height:auto}.track{flex:1;background:#345264;height:5px;border-radius:9px}
+#progress{height:100%;background:var(--gold);border-radius:inherit;width:31%}
+figcaption{text-align:center;margin-top:16px;font-size:14px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;border-block:1px solid var(--line);padding:36px 0 42px}
+h3{margin:8px 0;font-size:21px;letter-spacing:-.5px}
+details{padding:22px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}details p{max-width:860px;margin-top:12px}
+footer{padding:30px 0 40px}
+@media(max-width:930px){.hero{grid-template-columns:1fr;gap:48px}.hero,main{max-width:640px}.lead{max-width:none}.features{grid-template-columns:1fr;gap:24px}h1{font-size:clamp(44px,9vw,66px)}h1 br{display:none}}
+@media(max-width:540px){nav{gap:12px}.brand{font-size:16px;gap:8px}.logo{width:32px;height:32px}header{height:72px}nav a:first-child{display:none}.actions,.features,footer{flex-direction:column;align-items:stretch}.frame{padding:0 10px}.deck,.timeline{gap:8px}.scenes{gap:5px}button{font-size:10px;padding:3px}button b{font-size:14px}.bar,.timeline,figcaption{font-size:12px}.slide{padding:5%}footer{gap:8px}}
 </style>
-<header><div class="mark" dir="ltr"><i class="logo"></i>Lecture Player</div><nav><a href="https://github.com/Hamzasayha/LecturePlayer">GitHub</a><button id="lang">English</button></nav></header>
-<main><div class="hero">
-<section><span class="tag" dir="ltr">WINDOWS &nbsp; / &nbsp; LREC</span>
-<h1 data-en="Lecture Player">مشغل المحاضرات</h1>
-<p data-en="Watch Linktivity recordings offline. Choose a slide or a chat message to jump straight to that moment in the lecture.">شاهد محاضرات Linktivity دون إنترنت. اختر شريحة أو رسالة من المحادثة لتنتقل مباشرةً إلى لحظتها في التسجيل.</p>
-<a id="download" href="https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe" class="cta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-en="Download for Windows">تحميل لويندوز</span></a>
-<small data-en="Windows 10 or 11 · Arabic and English">ويندوز 10 أو 11 · العربية والإنجليزية</small>
+</head>
+<body>
+<header><div class="brand"><span class="logo"></span>Lecture Player</div><nav><a href="https://github.com/Hamzasayha/LecturePlayer/releases/latest">Release notes</a><a href="https://github.com/Hamzasayha/LecturePlayer">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">Offline player for Windows</div>
+<h1>Revisit any<br> <span>lecture.</span></h1>
+<p class="lead">Open a Linktivity <strong>.lrec</strong> file and jump straight to a slide or a question in the chat. The audio follows along.</p>
+<div class="actions">
+<a class="primary" href="https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe">↓ Download for Windows<small>LecturePlayer.exe · 64.5 KB</small></a>
+<a href="https://github.com/Hamzasayha/LecturePlayer/releases/latest">All release files<small>View on GitHub ↗</small></a>
+</div>
+<p class="caption">Windows 10 or 11 · .NET Framework 4.8 · <a href="#editions">Audio setup</a></p>
+</div>
+<figure>
+<div class="frame">
+<div class="bar"><b>Statistics.lrec</b><span>Scene preview</span></div>
+<div class="deck">
+<div class="scenes" role="group" aria-label="Select a lecture scene">
+<button aria-pressed="false" aria-label="Data points at 00:00"><b>01</b>00:00</button>
+<button aria-pressed="true" aria-label="Linear regression at 12:24"><b>02</b>12:24</button>
+<button aria-pressed="false" aria-label="Residuals at 26:10"><b>03</b>26:10</button>
+</div>
+<div class="slide">
+<small>STATISTICS  /  04</small>
+<h2 id="topic" aria-live="polite">Linear regression</h2>
+<svg viewBox="0 0 320 178" role="img" aria-label="Sample scatter plot">
+<path d="M22 18H310M22 58H310M22 98H310M22 138H310" stroke="#cfdddf"/>
+<path d="M22 8V158H312" fill="none" stroke="#72959e" stroke-width="2"/>
+<path id="fit" d="M28 144L300 20" stroke="#c28d25" stroke-width="3"/>
+<path id="residuals" d="M42 138V119M71 124V134M93 114V88M131 97V114M166 81V59M189 71V85M230 52V34M252 42V63M287 26V18" stroke="#ae4e40" stroke-width="2" stroke-dasharray="4 2" visibility="hidden"/>
+<g fill="#026985"><circle cx="42" cy="119" r="5"/><circle cx="71" cy="134" r="5"/><circle cx="93" cy="88" r="5"/><circle cx="131" cy="114" r="5"/><circle cx="166" cy="59" r="5"/><circle cx="189" cy="85" r="5"/><circle cx="230" cy="34" r="5"/><circle cx="252" cy="63" r="5"/><circle cx="287" cy="18" r="5"/></g>
+</svg></div>
+</div>
+<div class="timeline"><span id="time">12:24</span><div class="track"><div id="progress"></div></div>40:00</div>
+</div>
+<figcaption>Interactive preview · Select a scene to change slides.</figcaption>
+</figure>
 </section>
-<div><div class="stage">
-<div class="mini"><i></i><i></i><i></i>Lecture Player<b>Statistics.lrec</b></div>
-<div class="screen"><div class="slide"><span id="part">02 / STATISTICS</span><strong id="topic">Linear regression</strong>
-<svg viewBox="0 0 280 140" aria-hidden="true"><path stroke="#d7e3e3" d="M10 15H270M10 48H270M10 81H270M10 114H270M60 10V130M115 10V130M170 10V130M225 10V130"/><path id="line" stroke="#c0953b" fill="none" stroke-width="3" d="M12 119L266 17"/><g fill="#0778a0" id="dots"></g></svg></div>
-<div class="side"><button><em>01</em>00:00</button><button class="on"><em>02</em>12:24</button><button><em>03</em>26:10</button></div></div>
-<div class="progress"><div id="bar"></div></div><div class="row"><span id="now">12:24</span><b>−10　 ▶ 　+10</b><span>36:00</span></div></div>
-<div class="caption" data-en="Interactive preview · Select a scene to try it">معاينة توضيحية تفاعلية · اختر مشهدًا للتجربة</div></div></div>
-<section class="features">
-<div><span>01</span><h2 data-en="Synced chat">محادثة متزامنة</h2><p data-en="Follow messages saved in the recording and jump to a question by selecting it.">تابع الرسائل المحفوظة في التسجيل، وانقر على أي سؤال للعودة إلى وقت طرحه.</p></div>
-<div><span>02</span><h2 data-en="Playback controls">تحكّم في المشاهدة</h2><p data-en="Adjust speed from 0.75× to 2× and resume where you stopped.">اضبط السرعة من 0.75× إلى 2× واستأنف المشاهدة من حيث توقفت.</p></div>
-<div><span>03</span><h2 data-en="Video and audio export">تصدير الفيديو والصوت</h2><p data-en="Save the screen and audio as MP4 or export audio alone as WAV.">احفظ الشاشة والصوت بصيغة MP4 أو استخرج الصوت وحده بصيغة WAV.</p></div>
+<section class="features" aria-label="Features">
+<article><div class="num">01 / Review</div><h3>Follow the conversation</h3><p>When chat is available, select a message to hear what was being discussed at that moment.</p></article>
+<article><div class="num">02 / Playback</div><h3>Study at your pace</h3><p>Change speed from 0.75× to 2× and resume where you left off. Choose a light or dark theme.</p></article>
+<article><div class="num">03 / Export</div><h3>Take the lecture with you</h3><p>Save slides and sound as an MP4 video, or export a WAV audio file for listening on the go.</p></article>
 </section>
-<section class="guide"><h2 data-en="Getting started">بدء الاستخدام</h2>
-<p data-en="Open the player and drop a .lrec file into its window. Use Space to pause, the arrow keys to skip ten seconds, and F11 for full screen. Some recording formats may differ.">افتح المشغّل واسحب ملف ‎.lrec إلى نافذته. استخدم مفتاح المسافة للإيقاف المؤقت، والسهمين الأيمن والأيسر للتنقل عشر ثوانٍ، وF11 لملء الشاشة. قد تختلف صيغ التسجيلات المدعومة.</p>
-<p data-en="Requires .NET Framework 4.8 and either TrueSpeech (32-bit) or FFmpeg. For MP4 export, place ffmpeg.exe next to the player.">يتطلب التشغيل ‎.NET Framework 4.8‎ وترميز TrueSpeech بنسخة 32 بت أو FFmpeg. لتصدير MP4، ضع ملف ffmpeg.exe بجوار المشغّل.</p><a href="https://github.com/Hamzasayha/LecturePlayer/releases/latest" data-en="Release notes and requirements">تفاصيل الإصدار ومتطلبات التشغيل</a></section>
-</main><footer><a dir="ltr" href="https://github.com/Hamzasayha">Hamza Sayha</a><span data-en="Independent project · Unaffiliated with the university">مشروع مستقل غير تابع للجامعة</span></footer>
+<details id="editions" open><summary>How do I enable audio and MP4 export?</summary>
+<p>Open LecturePlayer.exe and drag a .lrec file onto the player.</p>
+<p>The lightweight player needs a 32-bit TrueSpeech decoder or FFmpeg for TrueSpeech audio. For MP4 export, place a standalone ffmpeg.exe with libx264 and AAC support beside the player. <a href="https://github.com/Hamzasayha/LecturePlayer#download-for-windows">Read the setup guide</a>.</p></details>
+</main>
+<footer><span>Developed by <a href="https://github.com/Hamzasayha">Hamza Sayha</a> · Independent project</span><a href="https://github.com/Hamzasayha/LecturePlayer">View source on GitHub ↗</a></footer>
 <script>
-const $=id=>document.getElementById(id);
-$('lang').onclick=()=>{const en=document.documentElement.lang==='ar';document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.querySelectorAll('[data-en]').forEach(x=>{x.dataset.ar??=x.textContent;x.textContent=en?x.dataset.en:x.dataset.ar})};
-const scenes=[...document.querySelectorAll('.side button')];
-function show(n){
-scenes.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',String(i===n))});
-$('part').textContent='0'+(n+1)+' / STATISTICS';$('topic').textContent=['Data points','Linear regression','Residuals'][n];$('now').textContent=['00:00','12:24','26:10'][n];$('bar').style.width=[0,34.4,72.7][n]+'%';$('line').style.visibility=n===0?'hidden':'visible';
-$('dots').replaceChildren();for(let i=0;i<17;i++){let x=22+14*i,y=124-.4*x,d=16*Math.sin(i*2.7+.3);
-if(n===2){let l=document.createElementNS('http://www.w3.org/2000/svg','path');l.setAttribute('d','M'+x+' '+y+'v'+d);l.setAttribute('stroke','#087aa1');l.setAttribute('stroke-width',2);$('dots').append(l)}
-let c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y+d);c.setAttribute('r',4);$('dots').append(c)}
-}
-scenes.forEach((b,i)=>b.onclick=()=>show(i));show(1);
+const byId=id=>document.getElementById(id);
+const buttons=Array.from(document.querySelectorAll('.scenes button'));
+const topics=['Data points','Linear regression','Residuals'];
+const times=['00:00','12:24','26:10'];
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  byId('topic').textContent=topics[i];
+  byId('time').textContent=times[i];
+  byId('progress').style.width=[0,31,65.42][i]+'%';
+  byId('fit').setAttribute('visibility',i===0?'hidden':'visible');
+  byId('residuals').setAttribute('visibility',i===2?'visible':'hidden');
+}));
 </script>
+</body>
 </html>

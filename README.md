@@ -1,45 +1,39 @@
-# Lecture Player · مشغل المحاضرات
+# Lecture Player
 
-**A Windows desktop player for Linktivity `.lrec` recordings, built with C# and WPF.**  
-Developed by [Hamza Sayha](https://github.com/Hamzasayha).
+A Windows desktop player for Linktivity `.lrec` recordings. Review slides, listen to the lecture and jump to a question in the recorded chat, all on the same timeline.
 
-[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-LecturePlayer.exe-00698C?style=for-the-badge)](https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe)  
-[Release notes](https://github.com/Hamzasayha/LecturePlayer/releases/latest) · [العربية](#الاستخدام-بالعربية)
+**[Try the interactive preview](https://hamzasayha.github.io/LecturePlayer/)** · [Release notes](https://github.com/Hamzasayha/LecturePlayer/releases/latest)
 
-Open a recording, browse scene thumbnails and jump to a message in the recorded chat. Playback and conversion run locally. No lecture files are included in this repository.
+## Download for Windows
 
-## Using the player
+**[Download LecturePlayer.exe](https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe)** · 64.5 KB · [All release files](https://github.com/Hamzasayha/LecturePlayer/releases/latest#assets)
 
-1. Download **LecturePlayer.exe** from [Releases](https://github.com/Hamzasayha/LecturePlayer/releases/latest).
-2. On Windows 10 or 11, use .NET Framework 4.8 and either the 32-bit TrueSpeech decoder or a compatible [FFmpeg build](https://www.gyan.dev/ffmpeg/builds/). To use FFmpeg, place a trusted standalone `ffmpeg.exe` next to the player.
-3. Drag a supported `.lrec` recording into the window. Choose **Scenes** or **Chat** to navigate, or **Export** to save an MP4 video or WAV audio file.
+Use Windows 10 or 11 with .NET Framework 4.8. Open the downloaded executable to start the player. The source archives on GitHub are for developers.
 
-MP4 export requires FFmpeg with libx264 and AAC support. Chat is shown in the player and is excluded from exported video. Recordings with different codecs or layouts may not work.
+- **Audio playback** requires a 32-bit TrueSpeech decoder or FFmpeg for TrueSpeech recordings.
+- **MP4 export** requires FFmpeg. Place a standalone `ffmpeg.exe` with libx264 and AAC support beside `LecturePlayer.exe`.
 
-## How it works
+## Review a lecture
 
-| Component | Responsibility |
+1. Drag a local `.lrec` file onto the player or open it from the file picker.
+2. Select a scene to jump to a slide. If the recording contains chat, select a message to replay the moment it was sent.
+3. Adjust the speed from 0.75× to 2× or resume from your last position.
+4. Export an MP4 to share slides with audio, or a WAV file for audio only.
+
+The player supports English and Arabic, with light and dark themes. It works offline with local recordings.
+
+## Build from source
+
+On Windows, install .NET Framework 4.8, download the source and run `Build.cmd` from the project directory. It builds the x86 WPF application, `LecturePlayer.exe`. FFmpeg is a separate dependency.
+
+| File | Responsibility |
 | --- | --- |
-| `Recording.cs` | Reads timestamped packets, reconstructs screen updates, mixes audio and retrieves recorded chat. |
-| `Playback.cs` | Queues PCM audio and tracks the playback position at speeds from 0.75× to 2×. |
-| `Midad.cs`, `Player.xaml` | Renders slides, builds a scene index and restores the last playback position. |
-| `Features.cs`, `Theme.cs` | Manages chat navigation, Arabic and English text, and light and dark themes. |
-| `Export.cs` | Writes WAV files and sends video frames to FFmpeg for MP4 export. |
+| `Recording.cs` | Read the lecture recording and its timeline |
+| `Playback.cs` | Handle playback and synchronization |
+| `Player.xaml` and `Midad.cs` | Define the WPF window and handle user interaction |
+| `Features.cs` and `Theme.cs` | Provide player tools and appearance settings |
+| `Export.cs` | Export video and audio |
 
-## Building on Windows
+## Credits
 
-Download or clone this repository. Run `Build.cmd` from the extracted project directory with .NET Framework 4.8 installed. The build targets x86 for compatibility with the 32-bit audio codec. The executable is created in the same folder.
-
-## الاستخدام بالعربية
-
-[تحميل مشغل المحاضرات لويندوز](https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe)
-
-اسحب محاضرة بصيغة ‎`.lrec` إلى النافذة. اختر مشهدًا من الفهرس أو اضغط على رسالة في المحادثة للانتقال إلى وقتها. يمكنك تغيير اللغة والمظهر، وسيحفظ التطبيق موضع التوقّف.
-
-- لتشغيل الصوت تحتاج إلى ترميز TrueSpeech بنسخة 32 بت أو إلى FFmpeg.
-- لتصدير فيديو MP4، ضع ملف `ffmpeg.exe` بجانب المشغل. يمكنك أيضًا تصدير الصوت وحده بصيغة WAV.
-- استخدم المسافة للتشغيل والإيقاف، والسهمين الأيمن والأيسر للتنقل عشر ثوانٍ، وF11 لملء الشاشة.
-
-مشروع مستقل غير تابع للجامعة.  
-Independent project. No university affiliation or endorsement.
-
+Developed by [Hamza Sayha](https://github.com/Hamzasayha) as an independent project. [FFmpeg](https://ffmpeg.org/) supports audio decoding and video export. See [Windows builds and source information](https://www.gyan.dev/ffmpeg/builds/).
