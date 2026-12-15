@@ -1,17 +1,27 @@
 # Lecture Player
 
-A Windows desktop player for Linktivity `.lrec` recordings. Review slides, listen to the lecture and jump to a question in the recorded chat, all on the same timeline.
+Play Linktivity `.lrec` recordings offline on Windows. Select a slide or a recorded chat message to jump to that moment in the lecture.
 
-**[Try the interactive preview](https://hamzasayha.github.io/LecturePlayer/)** · [Release notes](https://github.com/Hamzasayha/LecturePlayer/releases/latest)
+**[Interactive preview](https://hamzasayha.github.io/LecturePlayer/)** · [Release notes and all files](https://github.com/Hamzasayha/LecturePlayer/releases/latest)
 
 ## Download for Windows
 
-**[Download LecturePlayer.exe](https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe)** · 64.5 KB · [All release files](https://github.com/Hamzasayha/LecturePlayer/releases/latest#assets)
+**If you are unsure, choose Portable for 64-bit Windows.** Both editions run the same player. Portable includes FFmpeg, which handles lecture audio and MP4 export. You only need one download.
 
-Use Windows 10 or 11 with .NET Framework 4.8. Open the downloaded executable to start the player. The source archives on GitHub are for developers.
+| | [Download Portable](https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer-Portable.rar) | [Download Lightweight](https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe) |
+| --- | --- | --- |
+| Best for | Most users on 64-bit Windows | Users who already have FFmpeg or a compatible audio decoder |
+| Download | 64.99 MB · RAR archive | 64.5 KB · EXE file |
+| First step | Extract with 7-Zip or WinRAR and open `LecturePlayer-Portable.exe` | Open `LecturePlayer.exe` directly |
+| TrueSpeech audio | Ready to use | Requires FFmpeg or a 32-bit TrueSpeech decoder |
+| MP4 export | Ready to use | Requires FFmpeg even if audio already works |
 
-- **Audio playback** requires a 32-bit TrueSpeech decoder or FFmpeg for TrueSpeech recordings.
-- **MP4 export** requires FFmpeg. Place a standalone `ffmpeg.exe` with libx264 and AAC support beside `LecturePlayer.exe`.
+Both editions require Windows 10 or 11 with .NET Framework 4.8. The source code archives on GitHub are for developers.
+
+### Setup
+
+- **Portable** saves the player, FFmpeg and license notices under `%LOCALAPPDATA%\LecturePlayerPortable` on first launch.
+- **Lightweight** can use a separate copy of FFmpeg. Place a standalone `ffmpeg.exe` with libx264 and AAC support in the same folder as `LecturePlayer.exe` to enable both audio playback and MP4 export.
 
 ## Review a lecture
 
@@ -24,7 +34,7 @@ The player supports English and Arabic, with light and dark themes. It works off
 
 ## Build from source
 
-On Windows, install .NET Framework 4.8, download the source and run `Build.cmd` from the project directory. It builds the x86 WPF application, `LecturePlayer.exe`. FFmpeg is a separate dependency.
+On Windows, install .NET Framework 4.8, download the source and run `Build.cmd` from the project directory. It builds the x86 WPF application, `LecturePlayer.exe`. The portable launcher and FFmpeg are packaged separately.
 
 | File | Responsibility |
 | --- | --- |
@@ -36,4 +46,4 @@ On Windows, install .NET Framework 4.8, download the source and run `Build.cmd` 
 
 ## Credits
 
-Developed by [Hamza Sayha](https://github.com/Hamzasayha) as an independent project. [FFmpeg](https://ffmpeg.org/) supports audio decoding and video export. See [Windows builds and source information](https://www.gyan.dev/ffmpeg/builds/).
+Developed by [Hamza Sayha](https://github.com/Hamzasayha) as an independent project. The portable edition uses [FFmpeg](https://ffmpeg.org/). See the included notices and [Windows builds and source information](https://www.gyan.dev/ffmpeg/builds/).

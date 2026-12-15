@@ -51,6 +51,25 @@ summary{cursor:pointer;font-weight:600}details p{max-width:860px;margin-top:12px
 footer{padding:30px 0 40px}
 @media(max-width:930px){.hero{grid-template-columns:1fr;gap:48px}.hero,main{max-width:640px}.lead{max-width:none}.features{grid-template-columns:1fr;gap:24px}h1{font-size:clamp(44px,9vw,66px)}h1 br{display:none}}
 @media(max-width:540px){nav{gap:12px}.brand{font-size:16px;gap:8px}.logo{width:32px;height:32px}header{height:72px}nav a:first-child{display:none}.actions,.features,footer{flex-direction:column;align-items:stretch}.frame{padding:0 10px}.deck,.timeline{gap:8px}.scenes{gap:5px}button{font-size:10px;padding:3px}button b{font-size:14px}.bar,.timeline,figcaption{font-size:12px}.slide{padding:5%}footer{gap:8px}}
+.hero{padding-block:clamp(38px,5vw,70px)}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 16px}
+.edition{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.edition p{font-size:14px;line-height:1.55}
+.edition strong{color:#f1f8fb}
+.actions a{padding:12px 5px;font-size:15px;line-height:1.6}
+.actions a small{font-size:12px}
+.actions .primary small{font-weight:600}
+.editions{border-block:1px solid var(--line);padding:30px 0 38px}
+.editions h2{margin-bottom:4px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:22px}
+.comparison article{border-top:2px solid #347285;padding-top:10px}
+.comparison article:first-child{border-color:var(--gold)}
+.comparison a{color:var(--cyan);font-weight:600}
+.comparison p{margin:8px 0 12px}
+.comparison code{overflow-wrap:anywhere;color:#e8f4fc}
+.features{border-top:0}
+@media(max-width:1050px) and (min-width:931px){.hero{gap:4%}.actions a{font-size:14px}}
+@media(max-width:560px){.actions,.comparison{grid-template-columns:1fr;gap:22px}.edition{gap:7px}.actions a{font-size:16px}.comparison article{padding-top:6px}}
 </style>
 </head>
 <body>
@@ -62,10 +81,16 @@ footer{padding:30px 0 40px}
 <h1>Revisit any<br> <span>lecture.</span></h1>
 <p class="lead">Open a Linktivity <strong>.lrec</strong> file and jump straight to a slide or a question in the chat. The audio follows along.</p>
 <div class="actions">
-<a class="primary" href="https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe">↓ Download for Windows<small>LecturePlayer.exe · 64.5 KB</small></a>
-<a href="https://github.com/Hamzasayha/LecturePlayer/releases/latest">All release files<small>View on GitHub ↗</small></a>
+<div class="edition">
+<a class="primary" href="https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer-Portable.rar">↓ Download Portable<small>64.99 MB · RAR · Windows x64</small></a>
+<p><strong>Recommended.</strong> Extract the archive and run the player. FFmpeg is included for audio and MP4 export.</p>
 </div>
-<p class="caption">Windows 10 or 11 · .NET Framework 4.8 · <a href="#editions">Audio setup</a></p>
+<div class="edition">
+<a href="https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe">↓ Download Lightweight<small>64.5 KB · EXE</small></a>
+<p><strong>Smallest download.</strong> Open directly. Use your existing decoder for audio. MP4 export requires FFmpeg.</p>
+</div>
+</div>
+<p class="caption">Windows 10 or 11 · .NET Framework 4.8 · <a href="#editions">Which edition?</a></p>
 </div>
 <figure>
 <div class="frame">
@@ -92,14 +117,27 @@ footer{padding:30px 0 40px}
 <figcaption>Interactive preview · Select a scene to change slides.</figcaption>
 </figure>
 </section>
+<section class="editions" id="editions">
+<h2>Which edition should I download?</h2>
+<p>Both downloads run the same player. Choose one based on what you already have on your PC.</p>
+<div class="comparison">
+<article><h3>Portable · Best for most users</h3>
+<p>Choose this edition on 64-bit Windows if you want to play lecture audio and export MP4 videos without setting up FFmpeg separately.</p>
+<p>Extract the RAR file with 7-Zip or WinRAR, then open <code>LecturePlayer-Portable.exe</code>. On first launch, the player saves its files in your local application data folder.</p>
+<a href="https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer-Portable.rar">Download Portable · 64.99 MB</a></article>
+<article><h3>Lightweight · For existing setups</h3>
+<p>Choose this edition if you already have FFmpeg or a 32-bit TrueSpeech decoder. Open <code>LecturePlayer.exe</code> directly.</p>
+<p>A TrueSpeech decoder handles audio only. To enable both audio and MP4 export, place <code>ffmpeg.exe</code> with libx264 and AAC support beside the player.</p>
+<a href="https://github.com/Hamzasayha/LecturePlayer/releases/latest/download/LecturePlayer.exe">Download Lightweight · 64.5 KB</a></article>
+</div>
+</section>
 <section class="features" aria-label="Features">
 <article><div class="num">01 / Review</div><h3>Follow the conversation</h3><p>When chat is available, select a message to hear what was being discussed at that moment.</p></article>
 <article><div class="num">02 / Playback</div><h3>Study at your pace</h3><p>Change speed from 0.75× to 2× and resume where you left off. Choose a light or dark theme.</p></article>
 <article><div class="num">03 / Export</div><h3>Take the lecture with you</h3><p>Save slides and sound as an MP4 video, or export a WAV audio file for listening on the go.</p></article>
 </section>
-<details id="editions" open><summary>How do I enable audio and MP4 export?</summary>
-<p>Open LecturePlayer.exe and drag a .lrec file onto the player.</p>
-<p>The lightweight player needs a 32-bit TrueSpeech decoder or FFmpeg for TrueSpeech audio. For MP4 export, place a standalone ffmpeg.exe with libx264 and AAC support beside the player. <a href="https://github.com/Hamzasayha/LecturePlayer#download-for-windows">Read the setup guide</a>.</p></details>
+<details><summary>How do I open a lecture?</summary>
+<p>Drag a local .lrec file onto the player, or select it in the file picker. If the recording contains chat, select a message to jump to its timestamp. <a href="https://github.com/Hamzasayha/LecturePlayer#download-for-windows">Read the setup guide</a>.</p></details>
 </main>
 <footer><span>Developed by <a href="https://github.com/Hamzasayha">Hamza Sayha</a> · Independent project</span><a href="https://github.com/Hamzasayha/LecturePlayer">View source on GitHub ↗</a></footer>
 <script>
